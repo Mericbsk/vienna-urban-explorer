@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vienna Urban Explorer</title><link rel="stylesheet" href="/style.css"></head>
+<body><header><div class="brand"><span class="mark">V</span><div><small>URBAN ANALYTICS</small><h1>Vienna Urban Explorer</h1></div></div><span class="badge">Local research prototype</span></header>
+<main><section class="intro"><div><p class="eyebrow">SERVICE GAP LAB</p><h2>Explore changes in play-space access</h2><p>Compare a proposed site or a temporary closure against the mapped baseline.</p></div></section>
+<div class="layout"><aside class="panel controls"><h3>Scenario controls</h3>
+<label for="mode">Scenario</label><select id="mode"><option value="baseline">Baseline</option><option value="closure">Close a play space</option><option value="addition">Add a proposed site</option></select>
+<div id="sitebox" hidden><label for="site">Play space to close</label><select id="site"></select></div>
+<p id="hint" class="hint">Choose a scenario to explore its effect.</p>
+<label for="threshold">Distance threshold <strong id="thresholdValue">500 m</strong></label><input id="threshold" type="range" min="100" max="2000" step="50" value="500">
+<div class="divider"></div><h3>Map layers</h3>
+<label class="check"><input id="playLayer" type="checkbox" checked> Play spaces</label>
+<label class="check"><input id="waterLayer" type="checkbox"> Drinking-water points</label>
+<label class="check"><input id="transitLayer" type="checkbox"> Transit stops</label>
+<div class="divider"></div><button id="export" class="primary">Export scenario JSON</button>
+<p class="hint">Distances are straight-line estimates. They do not represent walking routes or population coverage.</p></aside>
+<section class="panel map-panel"><div class="map-head"><div><small>VIENNA · DISTRICT GRID</small><h3>Accessibility overview</h3></div><div class="map-buttons"><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="reset">Reset</button></div></div>
+<div class="map-wrap"><svg id="map" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schematic map of Vienna districts and 500 metre grid cells"></svg><div class="map-note">Schematic map · 500 m grid</div></div>
+<div class="legend"><span><i class="swatch covered"></i>Within threshold</span><span><i class="swatch gap"></i>Outside threshold</span><span><i class="swatch changed"></i>Distance changed</span></div>
+<p id="status" role="status">Loading snapshot…</p>
+</section></div>
+<section class="metrics" aria-label="Scenario results"><article class="panel"><small>BASELINE COVERED CELLS</small><b id="before">—</b><span>Grid centres within threshold</span></article><article class="panel"><small>SCENARIO COVERED CELLS</small><b id="after">—</b><span id="difference">—</span></article><article class="panel"><small>DISTANCE CHANGED</small><b id="changed">—</b><span>Grid centres with a different nearest distance</span></article></section>
+<section class="panel detail"><h3>Selected location</h3><p id="detail">Select a grid cell or play-space marker to inspect it.</p></section>
+<footer><p>Datenquelle: Stadt Wien – data.wien.gv.at · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <span id="captured"></span></p><p><a href="https://www.data.gv.at/katalog/datasets/bd8b518b-d812-46f9-b367-4c1b660cfc99">Play spaces</a> · <a href="https://www.data.gv.at/datasets/2ed52078-7e55-40ea-8036-0d89118a06f4">Water</a> · <a href="https://tramwm.wienerlinien.at/de/web/guest/open-data">Transit</a> · <a href="https://www.data.gv.at/katalog/datasets/2ee6b8bf-6292-413c-bb8b-bd22dbb2ad4b">Districts</a></p><p>Estimates omit streets, entrances, barriers, opening hours, seasonality, capacity and population. No claim of accessibility for a specific person.</p></footer></main>
+<script src="/app.js"></script></body></html>
